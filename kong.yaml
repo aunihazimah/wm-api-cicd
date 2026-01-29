@@ -1,0 +1,21 @@
+_format_version: "1.1"
+
+services:
+- name: wm-product-service
+  url: http://host.docker.internal:5555/rad/productMgmt.services:new_rad/product
+  routes:
+  - name: wm-products-list
+    paths:
+      - /api/v1/products
+    methods: [POST]
+    strip_path: true
+    plugins:
+      - name: jwt
+  - name: wm-products-search
+    paths:
+      - /api/v1/products/search
+    methods: [POST]
+    strip_path: true
+    plugins:
+      - name: jwt
+
